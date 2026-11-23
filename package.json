@@ -1,6 +1,6 @@
 {
   "name": "bidbuddy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Browser extension that flags when someone you know is bidding on a JustBid item. Not affiliated with JustBid.",
   "private": true,
   "scripts": {

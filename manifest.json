@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "BidBuddy",
-  "version": "0.1.0",
-  "description": "Flags when someone you know is bidding on a JustBid item: a red badge and the masked bidder ID shown as their name.",
+  "version": "0.1.1",
+  "description": "See when someone you know may be bidding on an item on JustBid",
   "permissions": [
     "storage"
   ],

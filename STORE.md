@@ -12,21 +12,15 @@ JustBid."_ (reduces trademark/affiliation risk since the tool is for JustBid.)
 
 ## Short summary (≤132 chars, both stores)
 
-> See at a glance when someone you know is bidding against you on JustBid.
+> See when someone you know may be bidding on an item on JustBid
 
 ## Full description
 
-> BidBuddy watches the bid history on JustBid item pages and flags bidders you
-> know.
->
-> • Add people to a private "friends list" (a bidder ID and a name).
-> • On an item page, BidBuddy auto-expands the bid history and, if a bidder
->   matches your list, shows a red warning badge and labels that bidder with the
->   name you gave them.
-> • Everything stays in your browser. There are no servers and no tracking.
->
-> Note on accuracy: JustBid only shows partial (masked) bidder IDs, so a match
-> is a *possible* bidder, not a certainty — verify before trusting it.
+> JustBid item’s bid history shows a list of partially censored bidder IDs. By
+> matching against the digits that are shown and comparing that against a list
+> of friends that you configure, BidBuddy shows a red warning and labels with
+> that bidder's name. This lets you see when someone from your friend list might
+> be bidding on an item.
 >
 > Not affiliated with, endorsed by, or sponsored by JustBid.
 
