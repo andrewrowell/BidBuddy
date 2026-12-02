@@ -22,6 +22,9 @@
   const AUTO_OPEN_KEY = "autoOpen"; // default true
   const NAME_CLASS = "jbe-friend-name";
   const BADGE_ID = "jbe-friend-badge";
+  // The bid history section. JustBid replaces it wholesale on every live bid,
+  // so it is looked up each time rather than cached.
+  const HISTORY_SELECTOR = '[id$="-bidding_history"]';
 
   let autoOpenEnabled = true;
 
@@ -87,34 +90,11 @@
     });
   }
 
-  // Choose where to place the badge: directly above the Bid History section
-  // (full width, next to the evidence), falling back to the item title, then
-  // the top of <main>.
-  function placeBadge(badge) {
-    // Anchor the badge just BEFORE the whole bid-history section. JustBid
-    // replaces that section wholesale on every live bid (Turbo stream), so
-    // placing the badge outside it keeps it from being wiped each update.
-    const section = document.querySelector('[id$="-bidding_history"]');
-    if (section && section.parentNode) {
-      section.parentNode.insertBefore(badge, section);
-      return;
-    }
-    const acc = document.querySelector('[data-controller~="ui--bid-accordion"]');
-    const card = acc && (acc.closest(".st-accordion") || acc.parentNode);
-    if (card && card.parentNode) {
-      card.parentNode.insertBefore(badge, card);
-      return;
-    }
-    const h1 = document.querySelector("main h1, h1");
-    if (h1 && h1.parentNode) {
-      h1.parentNode.insertBefore(badge, h1);
-      return;
-    }
-    const host = document.querySelector("main") || document.body;
-    host.insertBefore(badge, host.firstChild);
-  }
-
-  function updateBadge(found) {
+  // Shows, updates or removes the badge. When there are matches it goes just
+  // before the bid history section: JustBid replaces that section wholesale on
+  // every live bid (Turbo stream), so a badge inside it would be wiped each
+  // update. Matches only come from that section, so it always exists here.
+  function updateBadge(found, section) {
     let badge = document.getElementById(BADGE_ID);
 
     if (!found.size) {
@@ -134,7 +114,7 @@
       badge = document.createElement("div");
       badge.id = BADGE_ID;
       badge.className = "jbe-badge";
-      placeBadge(badge);
+      section.before(badge);
     }
     badge.dataset.jbeSig = sig;
 
@@ -174,7 +154,10 @@
 
   function scan() {
     const found = new Set();
-    const spans = document.querySelectorAll("span");
+    // Only bidder IDs inside the bid history count. Without the section there
+    // is nothing to match, and the empty set removes any existing badge.
+    const section = document.querySelector(HISTORY_SELECTOR);
+    const spans = section ? section.querySelectorAll("span") : [];
     for (const span of spans) {
       // Only leaf spans (the mask lives in a span with no child elements).
       if (span.children.length) continue;
@@ -208,7 +191,7 @@
         ") — verify, partial IDs are not unique.";
       found.add(match.name);
     }
-    updateBadge(found);
+    updateBadge(found, section);
   }
 
   // JustBid loads the bid history lazily: the collapsed header is covered by an
